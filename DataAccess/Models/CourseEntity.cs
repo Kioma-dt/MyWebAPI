@@ -1,4 +1,6 @@
-﻿namespace DataAccess.Models
+﻿using System.Text.Json.Serialization;
+
+namespace DataAccess.Models
 {
     public class CourseEntity
     {
@@ -11,11 +13,11 @@
         public decimal Price { get; set; } = 0;
 
         public Guid AuthorId { get; set; }
-
+        [JsonIgnore]
         public AuthorEntity? Author { get; set; }
-
+        [JsonIgnore]
         public List<LessonEntity> Lessons { get; set; } = [];
-
+        [JsonIgnore]
         public List<StudentEntity> Students { get; set; } = [];
     }
 }

@@ -3,7 +3,14 @@ using DataAccess.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositories
-{  
+{
+    public interface ICoursesRepository
+    {
+        Task<List<CourseEntity>> GetAllAsync();
+        Task<CourseEntity> GetByIdAsync(Guid id);
+        Task<AuthorEntity> GetAuthorAsync(Guid id);
+        Task AddCourseAsync(CourseEntity course);
+    }
     public class CoursesRepository : ICoursesRepository
     {
         private readonly LearningDbContext _dbContext;
@@ -12,18 +19,57 @@ namespace DataAccess.Repositories
         {
             _dbContext = dbContext;
         }
-
-        public async Task AddCourseAsync(CourseEntity course)
-        {
-            await _dbContext.AddAsync(course);
-            await _dbContext.SaveChangesAsync();
-        }
-
         public async Task<List<CourseEntity>> GetAllAsync()
         {
             return await _dbContext.Courses
                 .AsNoTracking()
                 .ToListAsync();
+        }
+        public async Task<CourseEntity> GetByIdAsync(Guid id)
+        {
+            var course = await _dbContext.Courses
+                .FirstOrDefaultAsync(c => c.Id == id);
+
+            if (course is null)
+            {
+                throw new ArgumentException($"No Course {id}");
+            }
+
+            return course;
+        }
+
+        public async Task<AuthorEntity> GetAuthorAsync(Guid courseId)
+        {
+            var course = await _dbContext.Courses
+                .Include(c => c.Author)
+                .FirstOrDefaultAsync(c => c.Id == courseId);
+
+            if (course is null)
+            {
+                throw new ArgumentException($"No Course {courseId}");
+            }
+            
+            if (course.Author is null)
+            {
+                throw new ArgumentException($"No Author of Course {courseId}");
+            }
+            return course.Author;
+        }
+
+        public async Task AddCourseAsync(CourseEntity course)
+        {
+            var author = await _dbContext.Authors
+                .FirstOrDefaultAsync(a => a.Id == course.AuthorId);
+
+            if (author is null)
+            {
+                throw new ArgumentException($"No Author {course.AuthorId}");
+            }
+
+            await _dbContext.AddAsync(course);         
+
+            author.CourseId = course.Id;
+            await _dbContext.SaveChangesAsync();
         }
     }
 }

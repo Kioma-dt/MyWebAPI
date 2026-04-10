@@ -7,22 +7,48 @@ namespace ASPPART.Controllers
 
     [ApiController]
     [Route("api/[controller]")]
-    public class CourseController : ControllerBase
+    public class CoursesController : ControllerBase
     {
         readonly ICoursesRepository _coursesRepository;
 
-        public CourseController(ICoursesRepository coursesRepository)
+        public CoursesController(ICoursesRepository coursesRepository)
         {
             _coursesRepository = coursesRepository;
         }
 
-        [HttpGet("api-get-all")]
-        public async Task<IEnumerable<CourseEntity>> GetAllAync()
+        [HttpGet]
+        public async Task<IEnumerable<CourseEntity>> GetAll()
         {
             return await _coursesRepository.GetAllAsync();
         }
 
-        [HttpPost("api-create")]
+        [HttpGet("{id:guid}")]
+        public async Task<IActionResult> GetById(Guid id)
+        {
+            try
+            {
+                return Ok(await _coursesRepository.GetByIdAsync(id));              
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet("{id:guid}/author")]
+        public async Task<IActionResult> GetAythor(Guid id)
+        {
+            try
+            {
+                return Ok(await _coursesRepository.GetAuthorAsync(id));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPost]
         public async Task<IActionResult> CreateCourse([FromBody]CourseEntity course)
         {
             try
