@@ -12,12 +12,15 @@ namespace DataAccess.Models
 
         public decimal Price { get; set; } = 0;
 
-        public Guid AuthorId { get; set; }
+        public Guid AuthorId;
+
         [JsonIgnore]
         public AuthorEntity? Author { get; set; }
         [JsonIgnore]
         public List<LessonEntity> Lessons { get; set; } = [];
+        //[JsonIgnore]
+        //public List<StudentEntity> Students { get; set; } = [];
         [JsonIgnore]
-        public List<StudentEntity> Students { get; set; } = [];
+        public List<EnrollmentEntity> Enrollments { get; set; } = [];
     }
 }

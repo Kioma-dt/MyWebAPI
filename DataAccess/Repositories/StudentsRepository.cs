@@ -13,7 +13,7 @@ namespace DataAccess.Repositories
         Task<IEnumerable<StudentEntity>> GetAllAsync();
         Task<StudentEntity> GetByIdAsync(Guid id);
         Task Add(StudentEntity student);
-        Task<IEnumerable<CourseEntity>> GetCoursesAsync(Guid id);
+        //Task<IEnumerable<CourseEntity>> GetCoursesAsync(Guid id);
     }
     public class StudentsRepository : IStudentsRepository
     {
@@ -50,17 +50,17 @@ namespace DataAccess.Repositories
             return student;
         }
 
-        public async Task<IEnumerable<CourseEntity>> GetCoursesAsync(Guid id)
-        {
-            var student = await _dbContext.Students
-                .FirstOrDefaultAsync(s => s.Id == id);
+        //public async Task<IEnumerable<CourseEntity>> GetCoursesAsync(Guid id)
+        //{
+        //    var student = await _dbContext.Students
+        //        .FirstOrDefaultAsync(s => s.Id == id);
 
-            if (student is null)
-            {
-                throw new ArgumentException($"No Student {id}");
-            }
+        //    if (student is null)
+        //    {
+        //        throw new ArgumentException($"No Student {id}");
+        //    }
 
-            return student.Courses;
-        }
+        //    return student.Courses;
+        //}
     }
 }

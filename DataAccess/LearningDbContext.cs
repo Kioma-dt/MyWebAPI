@@ -15,6 +15,8 @@ namespace DataAccess
 
         public DbSet<StudentEntity> Students { get; set; }
 
+        public DbSet<EnrollmentEntity> Enrollments { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfiguration(new AuthorConfiguration());
@@ -24,6 +26,8 @@ namespace DataAccess
             modelBuilder.ApplyConfiguration(new LessonConfiguration());
 
             modelBuilder.ApplyConfiguration(new StudentConfiguration());
+
+            modelBuilder.ApplyConfiguration(new EnrollmentConfiguration());
 
             base.OnModelCreating(modelBuilder);
         }

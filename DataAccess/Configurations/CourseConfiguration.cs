@@ -20,8 +20,10 @@ namespace DataAccess.Configurations
                 .WithOne(l => l.Course)
                 .HasForeignKey(l => l.CouresId);
 
-            builder.HasMany(c => c.Students)
-                .WithMany(s => s.Courses);
+            builder
+                .HasMany(c => c.Enrollments)
+                .WithOne(e => e.Course)
+                .HasForeignKey(e => e.CourseId);
         }
     }
 }

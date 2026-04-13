@@ -22,28 +22,10 @@ namespace DataAccess.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
-            modelBuilder.Entity("CourseEntityStudentEntity", b =>
-                {
-                    b.Property<Guid>("CoursesId")
-                        .HasColumnType("char(36)");
-
-                    b.Property<Guid>("StudentsId")
-                        .HasColumnType("char(36)");
-
-                    b.HasKey("CoursesId", "StudentsId");
-
-                    b.HasIndex("StudentsId");
-
-                    b.ToTable("CourseEntityStudentEntity");
-                });
-
             modelBuilder.Entity("DataAccess.Models.AuthorEntity", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("char(36)");
-
-                    b.Property<Guid>("CourseId")
                         .HasColumnType("char(36)");
 
                     b.Property<string>("UserName")
@@ -83,6 +65,37 @@ namespace DataAccess.Migrations
                     b.ToTable("Courses");
                 });
 
+            modelBuilder.Entity("DataAccess.Models.EnrollmentEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("CourseId")
+                        .HasColumnType("char(36)");
+
+                    b.PrimitiveCollection<string>("Marks")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<double>("Progress")
+                        .HasColumnType("double");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CourseId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("Enrollments", t =>
+                        {
+                            t.HasCheckConstraint("CK_PROGRESS", "Progress >= 0 AND Progress <= 100");
+                        });
+                });
+
             modelBuilder.Entity("DataAccess.Models.LessonEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -117,28 +130,23 @@ namespace DataAccess.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("char(36)");
 
+                    b.Property<string>("PassportNumber")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("PassportSeries")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
                     b.Property<string>("UserName")
                         .IsRequired()
                         .HasColumnType("longtext");
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("PassportSeries", "PassportNumber");
+
                     b.ToTable("Students");
-                });
-
-            modelBuilder.Entity("CourseEntityStudentEntity", b =>
-                {
-                    b.HasOne("DataAccess.Models.CourseEntity", null)
-                        .WithMany()
-                        .HasForeignKey("CoursesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("DataAccess.Models.StudentEntity", null)
-                        .WithMany()
-                        .HasForeignKey("StudentsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("DataAccess.Models.CourseEntity", b =>
@@ -150,6 +158,25 @@ namespace DataAccess.Migrations
                         .IsRequired();
 
                     b.Navigation("Author");
+                });
+
+            modelBuilder.Entity("DataAccess.Models.EnrollmentEntity", b =>
+                {
+                    b.HasOne("DataAccess.Models.CourseEntity", "Course")
+                        .WithMany("Enrollments")
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DataAccess.Models.StudentEntity", "Student")
+                        .WithMany("Enrollments")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Course");
+
+                    b.Navigation("Student");
                 });
 
             modelBuilder.Entity("DataAccess.Models.LessonEntity", b =>
@@ -170,7 +197,14 @@ namespace DataAccess.Migrations
 
             modelBuilder.Entity("DataAccess.Models.CourseEntity", b =>
                 {
+                    b.Navigation("Enrollments");
+
                     b.Navigation("Lessons");
+                });
+
+            modelBuilder.Entity("DataAccess.Models.StudentEntity", b =>
+                {
+                    b.Navigation("Enrollments");
                 });
 #pragma warning restore 612, 618
         }

@@ -10,7 +10,7 @@ namespace DataAccess.Repositories
         Task<CourseEntity> GetByIdAsync(Guid id);
         Task<AuthorEntity> GetAuthorAsync(Guid id);
         Task AddCourseAsync(CourseEntity course);
-        Task AddStudent(Guid id, Guid studentId);
+        //Task AddStudent(Guid id, Guid studentId);
     }
     public class CoursesRepository : ICoursesRepository
     {
@@ -59,41 +59,41 @@ namespace DataAccess.Repositories
 
         public async Task AddCourseAsync(CourseEntity course)
         {
-            var author = await _dbContext.Authors
-                .FirstOrDefaultAsync(a => a.Id == course.AuthorId);
+            //var author = await _dbContext.Authors
+            //    .FirstOrDefaultAsync(a => a.Id == course.AuthorId);
 
-            if (author is null)
-            {
-                throw new ArgumentException($"No Author {course.AuthorId}");
-            }
+            //if (author is null)
+            //{
+            //    throw new ArgumentException($"No Author {course.AuthorId}");
+            //}
 
             await _dbContext.AddAsync(course);         
 
-            author.CourseId = course.Id;
+            //author.CourseId = course.Id;
             await _dbContext.SaveChangesAsync();
         }
 
-        public async Task AddStudent(Guid id, Guid studentId)
-        {
-            var course = await _dbContext.Courses
-                .FirstOrDefaultAsync(c => c.Id == id);
+        //public async Task AddStudent(Guid id, Guid studentId)
+        //{
+        //    var course = await _dbContext.Courses
+        //        .FirstOrDefaultAsync(c => c.Id == id);
 
-            if (course is null)
-            {
-                throw new ArgumentException($"No Course {id}");
-            }
+        //    if (course is null)
+        //    {
+        //        throw new ArgumentException($"No Course {id}");
+        //    }
 
-            var student = await _dbContext.Students
-                .FirstOrDefaultAsync(s => s.Id == studentId);
+        //    var student = await _dbContext.Students
+        //        .FirstOrDefaultAsync(s => s.Id == studentId);
 
-            if (student is null)
-            {
-                throw new ArgumentException($"No Student {studentId}");
-            }
+        //    if (student is null)
+        //    {
+        //        throw new ArgumentException($"No Student {studentId}");
+        //    }
 
-            course.Students.Add(student);
-            student.Courses.Add(course);
-            await _dbContext.SaveChangesAsync();
-        }
+        //    course.Students.Add(student);
+        //    student.Courses.Add(course);
+        //    await _dbContext.SaveChangesAsync();
+        //}
     }
 }

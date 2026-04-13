@@ -36,7 +36,7 @@ namespace ASPPART.Controllers
         }
 
         [HttpGet("{id:guid}/author")]
-        public async Task<IActionResult> GetAythor(Guid id)
+        public async Task<IActionResult> GetAuthor(Guid id)
         {
             try
             {

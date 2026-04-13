@@ -12,8 +12,7 @@ namespace DataAccess.Configurations
 
             builder.
                 HasOne(a => a.Course)
-                .WithOne(c => c.Author)
-                .HasForeignKey<AuthorEntity>(a => a.CourseId);
+                .WithOne(c => c.Author);
         }
     }
 }

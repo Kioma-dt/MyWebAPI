@@ -10,8 +10,12 @@ namespace DataAccess.Configurations
         {
             builder.HasKey(s => s.Id);
 
-            builder.HasMany(s => s.Courses)
-                .WithMany(c => c.Students);
+            builder.HasAlternateKey(s => new { s.PassportSeries, s.PassportNumber });
+
+            builder
+                .HasMany(s => s.Enrollments)
+                .WithOne(e => e.Student)
+                .HasForeignKey(e => e.StudentId);
         }
     }
 }

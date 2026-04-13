@@ -8,7 +8,6 @@ namespace DataAccess.Models
 
         public string UserName { get; set; } = String.Empty;
 
-        public Guid CourseId { get; set; }
         [JsonIgnore]
         public CourseEntity? Course { get; set; }
     }
